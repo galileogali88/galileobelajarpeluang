@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Matematika: Ekspedisi Hutan Rimba (Kelas 6 - Bab 2)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --jungle-dark: #143622;
+      --jungle-mid: #1f5435;
+      --jungle-leaf: #2e7d4b;
+      --gold-warm: #f59e0b;
+      --wood-dark: #5c3a21;
+      --wood-light: #8c5832;
+      --parchment: #fef9ec;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #102a1b;
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(46, 125, 75, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #123320 0%, #0b2114 100%);
+      color: #1f2937;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Gaya Panel Perkamen & Kayu */
+    .parchment-card {
+      background: linear-gradient(180deg, #fffdf7 0%, #fdf4dc 100%);
+      border: 4px solid #8c5832;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35), inset 0 2px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .wood-header {
+      background: linear-gradient(180deg, #8c5832 0%, #5c3a21 100%);
+      border-bottom: 4px solid #3e2513;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Tombol 3D Ramah Anak */
+    .btn-jungle {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      border-bottom: 5px solid #14532d;
+      transition: all 0.15s ease;
+    }
+    .btn-jungle:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-jungle:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+      border-bottom: 5px solid #92400e;
+      transition: all 0.15s ease;
+    }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.06);
+    }
+    .btn-gold:active:not(:disabled) {
+      transform: translateY(3px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-wood {
+      background: linear-gradient(180deg, #9a633a 0%, #6b4224 100%);
+      border-bottom: 4px solid #3f2411;
+      transition: all 0.15s ease;
+    }
+    .btn-wood:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+    .btn-wood:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Animasi Halus */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-7px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.65); }
+      50% { box-shadow: 0 0 0 12px rgba(251, 191, 36, 0); }
+    }
+    .node-active-pulse {
+      animation: pulseGlow 2s infinite;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Kustom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #143622;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4b8b5f;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-300 selection:text-amber-950">
+
+  <!-- Dekorasi Daun & Sulur Latar Belakang (SVG) -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0 opacity-35">
+    <svg class="absolute -top-6 -left-6 w-52 h-52 text-emerald-500" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M10,10 C80,10 140,50 170,120 C110,110 60,70 10,10 Z" />
+      <path d="M5,40 C65,55 110,100 125,165 C75,140 35,95 5,40 Z" opacity="0.75" />
+      <path d="M45,5 C105,15 155,45 190,90 C135,80 90,45 45,5 Z" opacity="0.65" />
+    </svg>
+    <svg class="absolute -top-6 -right-6 w-56 h-56 text-emerald-500 transform scale-x-[-1]" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M10,10 C80,10 140,50 170,120 C110,110 60,70 10,10 Z" />
+      <path d="M5,40 C65,55 110,100 125,165 C75,140 35,95 5,40 Z" opacity="0.75" />
+    </svg>
+    <svg class="absolute bottom-0 left-0 w-full h-28 text-emerald-950" preserveAspectRatio="none" viewBox="0 0 1440 120" fill="currentColor">
+      <path d="M0,120 L0,70 Q120,20 240,75 T480,65 T720,80 T960,55 T1200,75 T1440,50 L1440,120 Z" />
+    </svg>
+  </div>
+
+  <!-- Bilah Navigasi Atas -->
+  <header class="relative z-20 wood-header text-amber-50 px-4 py-3">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <!-- Ikon Kompas / Topi Penjelajah SVG -->
+        <div class="w-11 h-11 rounded-2xl bg-amber-400 border-2 border-amber-700 flex items-center justify-center shadow-md shrink-0">
+          <svg class="w-7 h-7 text-amber-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-300 block">Matematika Kelas 6 • Bab 2 (Rasio)</span>
+          <h1 class="text-lg sm:text-xl font-bold leading-tight text-white drop-shadow">Ekspedisi Hutan Rimba</h1>
+        </div>
+      </div>
+
+      <!-- Info Siswa Aktif & Kontrol -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div id="headerStudentBadge" class="hidden bg-emerald-950/80 border border-emerald-600/60 px-3 py-1.5 rounded-xl text-xs sm:text-sm flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="headerStudentName" class="font-bold text-emerald-100 truncate max-w-[120px] sm:max-w-[180px]">Penjelajah</span>
+          <span class="text-amber-300 font-extrabold" id="headerStudentScore">0 Poin</span>
+        </div>
+
+        <button id="btnSoundToggle" onclick="toggleSound()" title="Suara Efek" class="p-2.5 rounded-xl bg-amber-900/80 hover:bg-amber-800 border border-amber-600/50 text-amber-100 transition">
+          <svg id="iconSoundOn" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <svg id="iconSoundOff" class="w-5 h-5 hidden text-red-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <button onclick="openAdminModal()" class="btn-wood px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-amber-100 flex items-center gap-1.5 shadow">
+          <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>Menu Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <main class="relative z-10 max-w-6xl mx-auto px-4 py-6 sm:py-8">
+
+    <!-- =========================================================
+         TAMPILAN 1: HALAMAN BERANDA (HOME)
+         ========================================================= -->
+    <section id="viewHome" class="animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        
+        <!-- Kolom Kiri: Banner & Form Identitas Penjelajah -->
+        <div class="lg:col-span-7 parchment-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+          <!-- Ornamen Sudut -->
+          <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-800 border border-emerald-300 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold mb-4">
+            <span>🌿 KURIKULUM MERDEKA • MATEMATIKA KELAS 6</span>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center gap-5 mb-6">
+            <!-- Ilustrasi SVG Karakter Penjelajah Cilik -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 shrink-0 animate-float">
+              <svg viewBox="0 0 140 140" class="w-full h-full drop-shadow-md">
+                <!-- Lingkaran Latar -->
+                <circle cx="70" cy="70" r="64" fill="#d1fae5" stroke="#10b981" stroke-width="4" />
+                <!-- Topi Rimba -->
+                <ellipse cx="70" cy="46" rx="46" ry="12" fill="#b45309" />
+                <path d="M42,46 C42,24 98,24 98,46 Z" fill="#d97706" />
+                <rect x="44" y="40" width="52" height="6" rx="3" fill="#78350f" />
+                <!-- Wajah -->
+                <circle cx="70" cy="68" r="24" fill="#fed7aa" />
+                <!-- Mata -->
+                <circle cx="62" cy="65" r="3" fill="#1f2937" />
+                <circle cx="78" cy="65" r="3" fill="#1f2937" />
+                <circle cx="63" cy="64" r="1" fill="#ffffff" />
+                <circle cx="79" cy="64" r="1" fill="#ffffff" />
+                <!-- Senyum -->
+                <path d="M63,75 Q70,82 77,75" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Pipi -->
+                <circle cx="56" cy="72" r="3.5" fill="#fca5a5" opacity="0.7" />
+                <circle cx="84" cy="72" r="3.5" fill="#fca5a5" opacity="0.7" />
+                <!-- Baju Petualang -->
+                <path d="M42,115 C42,95 98,95 98,115 Z" fill="#15803d" />
+                <path d="M62,96 L70,110 L78,96" fill="#fef3c7" />
+                <!-- Teropong -->
+                <circle cx="58" cy="96" r="6" fill="#374151" stroke="#fbbf24" stroke-width="2" />
+                <circle cx="82" cy="96" r="6" fill="#374151" stroke="#fbbf24" stroke-width="2" />
+              </svg>
+            </div>
+
+            <div class="text-center sm:text-left">
+              <h2 class="text-2xl sm:text-3xl font-bold text-emerald-950 leading-tight mb-2">
+                Petualangan di Hutan Rimba: <span class="text-amber-600">Misteri Rasio</span>
+              </h2>
+              <p class="text-stone-700 text-sm sm:text-base leading-relaxed">
+                Taklukkan <strong>5 Pos Tantangan</strong> di dalam rimba raya! Selesaikan 10 soal rasio pada setiap pos untuk mengumpulkan bintang dan menemukan harta karun legendaris.
+              </p>
+            </div>
+          </div>
+
+          <!-- Form Identitas Siswa -->
+          <form id="studentForm" onsubmit="startAdventure(event)" class="bg-white/85 border-2 border-amber-300/80 rounded-2xl p-5 shadow-inner space-y-4">
+            <div class="flex items-center justify-between border-b border-amber-200 pb-2">
+              <h3 class="font-bold text-amber-900 text-base sm:text-lg flex items-center gap-2">
+                <span>🎒</span> Data Penjelajah
+              </h3>
+              <span class="text-xs font-semibold text-stone-500">*Wajib diisi sebelum masuk</span>
+            </div>
+
+            <div>
+              <label for="inputNama" class="block text-sm font-bold text-stone-700 mb-1">Nama Lengkap Siswa</label>
+              <input type="text" id="inputNama" required placeholder="Contoh: Raka Pratama" 
+                class="w-full px-4 py-2.5 rounded-xl border-2 border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none font-semibold text-stone-800 transition" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inputKelas" class="block text-sm font-bold text-stone-700 mb-1">Kelas</label>
+                <input type="text" id="inputKelas" required placeholder="Contoh: VI B" 
+                  class="w-full px-4 py-2.5 rounded-xl border-2 border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none font-semibold text-stone-800 transition" />
+              </div>
+              <div>
+                <label for="inputSekolah" class="block text-sm font-bold text-stone-700 mb-1">Asal Sekolah</label>
+                <input type="text" id="inputSekolah" required placeholder="Contoh: SDN Brumbung" 
+                  class="w-full px-4 py-2.5 rounded-xl border-2 border-stone-300 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-200 outline-none font-semibold text-stone-800 transition" />
+              </div>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row gap-3">
+              <button type="submit" class="btn-jungle flex-1 py-3.5 px-6 rounded-2xl text-white font-display font-bold text-lg tracking-wide shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                <span>🧭 Mulai Petualangan</span>
+              </button>
+              <button type="button" onclick="scrollToLeaderboard()" class="sm:hidden btn-gold py-3 px-4 rounded-2xl text-amber-950 font-bold text-sm flex items-center justify-center gap-2">
+                <span>🏆 Lihat Top 10 Skor</span>
+              </button>
+            </div>
+          </form>
+
+          <!-- Info Singkat Aturan Main -->
+          <div class="mt-5 grid grid-cols-3 gap-2 sm:gap-3 text-center">
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-2.5">
+              <div class="text-lg sm:text-xl font-extrabold text-emerald-700">5 Level</div>
+              <div class="text-xs font-semibold text-emerald-900">Terbuka Berurutan</div>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5">
+              <div class="text-lg sm:text-xl font-extrabold text-amber-600">50 Soal</div>
+              <div class="text-xs font-semibold text-amber-900">Materi Rasio Bab 2</div>
+            </div>
+            <div class="bg-yellow-50 border border-yellow-300 rounded-2xl p-2.5">
+              <div class="text-lg sm:text-xl font-extrabold text-yellow-600">15 Bintang</div>
+              <div class="text-xs font-semibold text-yellow-900">Maksimal 500 Poin</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Papan Peringkat Top 10 Skor Tertinggi -->
+        <div id="leaderboardCard" class="lg:col-span-5 parchment-card rounded-3xl p-6">
+          <div class="flex items-center justify-between border-b-2 border-amber-300 pb-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 rounded-2xl bg-amber-400 border-2 border-amber-600 flex items-center justify-center text-xl shadow-sm">
+                🏆
+              </div>
+              <div>
+                <h3 class="font-bold text-lg sm:text-xl text-amber-950 leading-none">Top 10 Skor Tertinggi</h3>
+                <span class="text-xs font-semibold text-stone-600">Peringkat Penjelajah Rimba Terbaik</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daftar Top 10 -->
+          <div id="top10Container" class="space-y-2.5 max-h-[460px] overflow-y-auto pr-1">
+            <!-- Diisi dinamis lewat JS -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAMPILAN 2: PETA PETUALANGAN 5 LEVEL
+         ========================================================= -->
+    <section id="viewMap" class="hidden animate-pop">
+      <!-- Bar Status Pemain -->
+      <div class="parchment-card rounded-3xl p-4 sm:p-5 mb-6 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 text-center sm:text-left">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-600 text-white font-display font-bold text-xl flex items-center justify-center shadow shrink-0">
+            🧭
+          </div>
+          <div>
+            <div class="text-xs font-bold uppercase text-emerald-700">Penjelajah Aktif</div>
+            <h2 id="mapPlayerInfo" class="text-lg sm:text-xl font-bold text-stone-900">Nama Siswa (Kelas)</h2>
+            <p id="mapSchoolInfo" class="text-xs sm:text-sm font-semibold text-stone-600">Asal Sekolah</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <div class="bg-amber-100 border-2 border-amber-300 px-4 py-2 rounded-2xl text-center">
+            <div class="text-xs font-bold text-amber-800">Total Bintang</div>
+            <div id="mapTotalStars" class="text-lg font-extrabold text-amber-600">⭐ 0 / 15</div>
+          </div>
+          <div class="bg-emerald-100 border-2 border-emerald-300 px-4 py-2 rounded-2xl text-center">
+            <div class="text-xs font-bold text-emerald-800">Total Skor</div>
+            <div id="mapTotalScore" class="text-lg font-extrabold text-emerald-700">0 / 500</div>
+          </div>
+          <button onclick="goHome()" class="btn-wood px-4 py-2.5 rounded-2xl text-amber-100 text-xs sm:text-sm font-bold cursor-pointer">
+            ← Ganti Siswa / Beranda
+          </button>
+        </div>
+      </div>
+
+      <!-- Peta Jalur Eksplorasi 5 Pos -->
+      <div class="parchment-card rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="text-center max-w-2xl mx-auto mb-6">
+          <span class="inline-block bg-amber-200 text-amber-900 text-xs font-extrabold px-3 py-1 rounded-full mb-2">PETA EKSPEDISI BAB 2: RASIO</span>
+          <h3 class="text-2xl sm:text-3xl font-bold text-emerald-950">Pilih Pos Petualangan</h3>
+          <p class="text-sm text-stone-600 mt-1">
+            Selesaikan <strong>10 soal</strong> dengan minimal <strong>6 jawaban benar (1 Bintang)</strong> untuk membuka pos berikutnya!
+          </p>
+        </div>
+
+        <!-- Grid / Jalur 5 Level -->
+        <div id="levelsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 relative z-10">
+          <!-- Kartu Level 1 - 5 dirender oleh JS -->
+        </div>
+
+        <!-- Banner Tamat Semua Level (Muncul jika Level 5 selesai) -->
+        <div id="allCompletedBanner" class="hidden mt-8 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 border-4 border-amber-700 rounded-3xl p-6 text-center shadow-xl">
+          <div class="text-4xl mb-2">👑💎🎉</div>
+          <h4 class="text-2xl font-bold text-amber-950">Selamat! Harta Karun Rasio Ditemukan!</h4>
+          <p class="text-amber-900 font-semibold text-sm sm:text-base mt-1">
+            Kamu telah menaklukkan seluruh 5 Pos di Hutan Rimba! Skormu otomatis tercatat di Papan Peringkat.
+          </p>
+          <div class="mt-4 flex justify-center gap-3">
+            <button onclick="goHome()" class="btn-jungle px-6 py-2.5 rounded-2xl text-white font-bold shadow cursor-pointer">
+              Lihat Papan Peringkat Top 10
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAMPILAN 3: ARENA KUIS INTERAKTIF (10 SOAL PER LEVEL)
+         ========================================================= -->
+    <section id="viewQuiz" class="hidden animate-pop">
+      <div class="max-w-3xl mx-auto parchment-card rounded-3xl p-5 sm:p-8">
+        
+        <!-- Header Kuis -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-300 pb-4 mb-5">
+          <div>
+            <span id="quizLevelBadge" class="inline-block bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full mb-1">LEVEL 1</span>
+            <h2 id="quizLevelTitle" class="text-xl sm:text-2xl font-bold text-emerald-950">Gerbang Rimba</h2>
+          </div>
+          <button onclick="confirmExitQuiz()" class="px-3.5 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-xs sm:text-sm transition cursor-pointer">
+            ✕ Kembali ke Peta
+          </button>
+        </div>
+
+        <!-- Visual Jalur Penjelajah (Progress 1 s.d. 10) -->
+        <div class="bg-emerald-950/10 border border-emerald-700/20 rounded-2xl p-3.5 mb-6">
+          <div class="flex items-center justify-between text-xs font-extrabold text-emerald-900 mb-2">
+            <span id="quizQuestionCounter">Soal 1 dari 10</span>
+            <span id="quizLiveScore">Benar: 0</span>
+          </div>
+          <div class="relative w-full h-4 bg-stone-300 rounded-full overflow-hidden">
+            <div id="quizProgressBar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-500 transition-all duration-300 rounded-full" style="width: 10%;"></div>
+          </div>
+          <!-- Indikator Butir Soal 1-10 -->
+          <div id="quizDotsContainer" class="grid grid-cols-10 gap-1.5 mt-3">
+            <!-- Diisi JS -->
+          </div>
+        </div>
+
+        <!-- Kartu Pertanyaan -->
+        <div class="bg-white border-2 border-amber-200 rounded-2xl p-5 sm:p-6 shadow-sm mb-5">
+          <div class="flex items-start gap-3">
+            <div id="quizQuestionNumberCircle" class="w-9 h-9 rounded-xl bg-amber-500 text-white font-display font-bold text-lg flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+              1
+            </div>
+            <p id="quizQuestionText" class="text-base sm:text-lg font-bold text-stone-800 leading-relaxed">
+              Memuat pertanyaan...
+            </p>
+          </div>
+        </div>
+
+        <!-- Pilihan Jawaban A, B, C, D -->
+        <div id="quizOptionsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+          <!-- Opsi dirender lewat JS -->
+        </div>
+
+        <!-- Kotak Umpan Balik & Pembahasan -->
+        <div id="quizFeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 mb-5 animate-pop">
+          <div class="flex items-start gap-3">
+            <div id="feedbackIcon" class="text-2xl sm:text-3xl shrink-0">🌟</div>
+            <div class="flex-1">
+              <h4 id="feedbackTitle" class="font-bold text-base sm:text-lg">Jawaban Benar!</h4>
+              <p id="feedbackExplanation" class="text-sm mt-1 leading-relaxed"></p>
+            </div>
+          </div>
+          <div class="mt-4 flex justify-end">
+            <button id="btnNextQuestion" onclick="nextQuestion()" class="btn-jungle px-6 py-2.5 rounded-xl text-white font-bold text-sm sm:text-base shadow cursor-pointer">
+              Lanjut Soal Berikutnya →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAMPILAN 4: HASIL PENYELESAIAN LEVEL
+         ========================================================= -->
+    <section id="viewLevelResult" class="hidden animate-pop">
+      <div class="max-w-xl mx-auto parchment-card rounded-3xl p-6 sm:p-8 text-center">
+        <div id="resultBadgeEmoji" class="text-5xl sm:text-6xl mb-3 animate-bounce">🏆</div>
+        <h2 id="resultHeading" class="text-2xl sm:text-3xl font-bold text-emerald-950">Pos Berhasil Ditaklukkan!</h2>
+        <p id="resultSubheading" class="text-stone-600 font-semibold text-sm sm:text-base mt-1">Level 1: Gerbang Rimba</p>
+
+        <!-- Tampilan Bintang 1 - 3 -->
+        <div id="resultStarsDisplay" class="flex items-center justify-center gap-3 my-6 text-4xl sm:text-5xl">
+          <span>⭐</span><span>⭐</span><span>⭐</span>
+        </div>
+
+        <!-- Statistik Level -->
+        <div class="grid grid-cols-3 gap-3 bg-white/90 border-2 border-amber-200 rounded-2xl p-4 mb-6">
+          <div>
+            <div class="text-xs font-bold text-stone-500">Benar</div>
+            <div id="resultCorrectCount" class="text-xl font-extrabold text-emerald-600">8 / 10</div>
+          </div>
+          <div class="border-x border-stone-200">
+            <div class="text-xs font-bold text-stone-500">Skor Level</div>
+            <div id="resultScoreEarned" class="text-xl font-extrabold text-amber-600">80</div>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-stone-500">Status</div>
+            <div id="resultPassStatus" class="text-sm sm:text-base font-extrabold text-emerald-700 mt-1">LULUS</div>
+          </div>
+        </div>
+
+        <p id="resultGuidanceText" class="text-sm text-stone-700 bg-amber-100/80 border border-amber-300 rounded-xl p-3 mb-6 font-semibold">
+          Hebat! Jalur menuju pos berikutnya kini telah terbuka.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <button onclick="retryCurrentLevel()" class="btn-wood px-5 py-3 rounded-2xl text-amber-100 font-bold text-sm sm:text-base cursor-pointer">
+            🔄 Ulangi Level Ini
+          </button>
+          <button onclick="backToMapFromResult()" class="btn-jungle px-6 py-3 rounded-2xl text-white font-bold text-sm sm:text-base shadow-lg cursor-pointer">
+            🗺️ Lanjut ke Peta Petualangan
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         TAMPILAN 5: DASHBOARD ADMIN (GURU)
+         ========================================================= -->
+    <section id="viewAdmin" class="hidden animate-pop">
+      <div class="parchment-card rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b-2 border-amber-300 pb-4 mb-6">
+          <div>
+            <span class="inline-block bg-amber-800 text-amber-100 text-xs font-bold px-3 py-1 rounded-full mb-1">PANEL GURU & ADMINISTRATOR</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-emerald-950">Rekap Hasil Petualangan Siswa</h2>
+            <p class="text-xs sm:text-sm text-stone-600">Data tersimpan otomatis pada browser ini. Menampilkan rincian poin, bintang, serta nomor soal benar dan salah.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportAdminCSV()" class="btn-jungle px-4 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+              <span>📥 Unduh CSV / Excel</span>
+            </button>
+            <button onclick="confirmClearAllData()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+              🗑️ Reset Semua Data
+            </button>
+            <button onclick="goHome()" class="btn-wood px-4 py-2.5 rounded-xl text-amber-100 text-xs sm:text-sm font-bold cursor-pointer">
+              ← Keluar Admin
+            </button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik & Pencarian -->
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-6">
+          <div class="bg-white border-2 border-emerald-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-stone-500">Total Siswa Bermain</div>
+            <div id="adminStatPlayers" class="text-2xl font-extrabold text-emerald-700">0</div>
+          </div>
+          <div class="bg-white border-2 border-amber-200 rounded-2xl p-4">
+            <div class="text-xs font-bold text-stone-500">Rata-rata Skor Total</div>
+            <div id="adminStatAvgScore" class="text-2xl font-extrabold text-amber-600">0</div>
+          </div>
+          <div class="sm:col-span-2 bg-white border-2 border-stone-200 rounded-2xl p-4 flex flex-col justify-center">
+            <label for="adminSearchInput" class="text-xs font-bold text-stone-500 mb-1">Cari Nama Siswa / Kelas / Sekolah</label>
+            <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="Ketik kata kunci pencarian..."
+              class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:border-emerald-600 outline-none text-sm font-semibold" />
+          </div>
+        </div>
+
+        <!-- Tabel Rekap Siswa -->
+        <div class="overflow-x-auto bg-white rounded-2xl border-2 border-amber-200 shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-emerald-900 text-amber-50 text-xs uppercase tracking-wider">
+                <th class="p-3.5">No</th>
+                <th class="p-3.5">Identitas Siswa</th>
+                <th class="p-3.5">Progres & Skor</th>
+                <th class="p-3.5">Rincian Nomor Soal Benar & Salah per Level</th>
+                <th class="p-3.5 text-center">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-stone-200 text-sm">
+              <!-- Diisi JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL KATA SANDI ADMIN
+       ========================================================= -->
+  <div id="adminPasswordModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card rounded-3xl max-w-md w-full p-6 animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl font-bold text-emerald-950 flex items-center gap-2">
+          <span>🔐</span> Akses Menu Admin
+        </h3>
+        <button onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-stone-200 hover:bg-stone-300 font-bold text-stone-700 cursor-pointer">✕</button>
+      </div>
+      <p class="text-sm text-stone-600 mb-4">
+        Masukkan kata sandi administrator untuk melihat rekap nilai siswa dan rincian nomor soal benar/salah.
+      </p>
+      <form onsubmit="verifyAdminPassword(event)" class="space-y-4">
+        <div>
+          <input type="password" id="adminPasswordInput" placeholder="Masukkan kata sandi..." required
+            class="w-full px-4 py-3 rounded-xl border-2 border-stone-300 focus:border-amber-500 outline-none font-bold text-stone-800" />
+          <p id="adminPasswordError" class="hidden text-xs font-bold text-red-600 mt-1.5">
+            Kata sandi salah! Silakan coba kembali.
+          </p>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-sm cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" class="btn-gold px-5 py-2.5 rounded-xl text-amber-950 font-bold text-sm cursor-pointer">
+            Masuk Dashboard
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL KONFIRMASI / PESAN KUSTOM (PENGGANTI ALERT/CONFIRM)
+       ========================================================= -->
+  <div id="customDialogModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="parchment-card rounded-3xl max-w-md w-full p-6 animate-pop text-center">
+      <div id="dialogIcon" class="text-4xl mb-2">⚠️</div>
+      <h3 id="dialogTitle" class="text-xl font-bold text-emerald-950 mb-2">Konfirmasi</h3>
+      <p id="dialogMessage" class="text-sm text-stone-700 mb-6 leading-relaxed">Apakah Anda yakin?</p>
+      <div id="dialogButtons" class="flex justify-center gap-3">
+        <!-- Diisi JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * BANK SOAL MATEMATIKA KELAS 6 BAB 2 (KURIKULUM MERDEKA: RASIO)
+     * 5 Level x 10 Soal = 50 Soal Kontekstual Bahasa Indonesia Alami
+     * ============================================================================
+     */
+    const GAME_LEVELS = [
+      {
+        level: 1,
+        title: "Gerbang Rimba",
+        subtitle: "Konsep Dasar & Penyederhanaan Rasio",
+        icon: "🌿",
+        color: "emerald",
+        questions: [
+          {
+            q: "Di dalam keranjang terdapat 12 buah mangga dan 18 buah jeruk. Berapa rasio paling sederhana dari banyak mangga terhadap banyak jeruk?",
+            options: ["2 : 3", "3 : 2", "4 : 6", "6 : 9"],
+            answer: 0,
+            explanation: "Rasio awal adalah 12 : 18. Bagi kedua bilangan dengan FPB-nya yaitu 6, sehingga diperoleh 2 : 3."
+          },
+          {
+            q: "Bima memiliki 15 kelereng merah dan 25 kelereng biru. Rasio paling sederhana antara kelereng biru dan kelereng merah milik Bima adalah ....",
+            options: ["3 : 5", "5 : 3", "1 : 2", "5 : 8"],
+            answer: 1,
+            explanation: "Urutan yang ditanya adalah kelereng biru terhadap merah (25 : 15). Dibagi 5 menjadi 5 : 3."
+          },
+          {
+            q: "Dalam sebuah kelas terdapat 16 siswa laki-laki dan 20 siswa perempuan. Perbandingan banyak siswa laki-laki terhadap siswa perempuan paling sederhana adalah ....",
+            options: ["5 : 4", "8 : 10", "4 : 5", "4 : 9"],
+            answer: 2,
+            explanation: "16 : 20 disederhanakan dengan membagi kedua angka dengan 4, hasilnya 4 : 5."
+          },
+          {
+            q: "Ibu membeli 2 kg gula pasir dan 500 gram tepung terigu. Rasio berat gula pasir terhadap tepung terigu dalam satuan yang sama adalah ....",
+            options: ["1 : 250", "2 : 5", "4 : 1", "1 : 4"],
+            answer: 2,
+            explanation: "Samakan satuan: 2 kg = 2.000 gram. Rasio 2.000 : 500 disederhanakan dengan dibagi 500 menjadi 4 : 1."
+          },
+          {
+            q: "Panjang pita Sinta adalah 150 cm, sedangkan panjang pita Rani adalah 2 meter. Rasio paling sederhana panjang pita Sinta terhadap pita Rani adalah ....",
+            options: ["3 : 4", "4 : 3", "15 : 2", "75 : 1"],
+            answer: 0,
+            explanation: "Ubah 2 meter menjadi 200 cm. Rasio 150 : 200 dibagi 50 menghasilkan 3 : 4."
+          },
+          {
+            q: "Di rak buku perpustakaan terdapat 24 buku cerita dan 36 buku pelajaran. Bentuk paling sederhana dari rasio buku cerita terhadap buku pelajaran adalah ....",
+            options: ["3 : 4", "2 : 3", "4 : 6", "6 : 9"],
+            answer: 1,
+            explanation: "24 : 36 dibagi dengan 12 menghasilkan bentuk paling sederhana 2 : 3."
+          },
+          {
+            q: "Waktu belajar Dodi di rumah adalah 90 menit, sedangkan waktu bermainnya 1 jam. Rasio waktu belajar terhadap waktu bermain Dodi adalah ....",
+            options: ["3 : 2", "2 : 3", "9 : 1", "1 : 9"],
+            answer: 0,
+            explanation: "1 jam = 60 menit. Rasio 90 : 60 disederhanakan dengan dibagi 30 menjadi 3 : 2."
+          },
+          {
+            q: "Sebuah taman memiliki 28 pohon pucuk merah dan 42 pohon palem. Perbandingan paling sederhana pohon pucuk merah terhadap pohon palem adalah ....",
+            options: ["3 : 2", "4 : 7", "2 : 3", "7 : 6"],
+            answer: 2,
+            explanation: "28 : 42 dibagi dengan FPB-nya yaitu 14 menghasilkan 2 : 3."
+          },
+          {
+            q: "Harga sebuah pensil Rp3.000,00 dan harga sebuah buku tulis Rp4.500,00. Rasio harga pensil terhadap harga buku tulis paling sederhana adalah ....",
+            options: ["3 : 4", "2 : 3", "3 : 5", "4 : 5"],
+            answer: 1,
+            explanation: "3.000 : 4.500 dibagi dengan 1.500 menghasilkan rasio paling sederhana 2 : 3."
+          },
+          {
+            q: "Rasio 45 : 75 jika disederhanakan hingga bentuk paling kecil menjadi ....",
+            options: ["9 : 15", "5 : 3", "3 : 5", "1 : 3"],
+            answer: 2,
+            explanation: "Bagi kedua bilangan dengan 15: 45 ÷ 15 = 3 dan 75 ÷ 15 = 5, jadi 3 : 5."
+          }
+        ]
+      },
+      {
+        level: 2,
+        title: "Jembatan Gantung Sungai",
+        subtitle: "Rasio Bagian terhadap Bagian & Keseluruhan",
+        icon: "🌉",
+        color: "teal",
+        questions: [
+          {
+            q: "Dalam kotak pensil Edo ada 6 pulpen hitam dan 9 pulpen biru. Berapa rasio banyak pulpen hitam terhadap seluruh pulpen di dalam kotak?",
+            options: ["2 : 3", "2 : 5", "3 : 5", "3 : 2"],
+            answer: 1,
+            explanation: "Total seluruh pulpen = 6 + 9 = 15. Rasio pulpen hitam terhadap total = 6 : 15 = 2 : 5."
+          },
+          {
+            q: "Rasio banyak ayam dan bebek di peternakan Pak Jaya adalah 4 : 7. Jika jumlah seluruh ternak ada 55 ekor, berapa banyak ayam Pak Jaya?",
+            options: ["20 ekor", "25 ekor", "35 ekor", "44 ekor"],
+            answer: 0,
+            explanation: "Jumlah bagian = 4 + 7 = 11. Banyak ayam = (4/11) × 55 = 20 ekor."
+          },
+          {
+            q: "Perbandingan kelereng Andi dan Bayu adalah 3 : 5. Jika selisih kelereng mereka berdua adalah 14 butir, berapa banyak kelereng Bayu?",
+            options: ["21 butir", "28 butir", "35 butir", "40 butir"],
+            answer: 2,
+            explanation: "Selisih bagian = 5 - 3 = 2 bagian (bernilai 14). Maka 1 bagian = 7. Kelereng Bayu = 5 × 7 = 35 butir."
+          },
+          {
+            q: "Di sebuah keranjang buah terdapat 14 apel hijau dan 21 apel merah. Rasio apel merah terhadap jumlah seluruh apel adalah ....",
+            options: ["2 : 3", "2 : 5", "3 : 5", "3 : 2"],
+            answer: 2,
+            explanation: "Jumlah seluruh apel = 14 + 21 = 35. Rasio apel merah terhadap total = 21 : 35 = 3 : 5."
+          },
+          {
+            q: "Uang saku Lani dan Mita berbanding 5 : 4. Jika jumlah uang saku mereka berdua Rp36.000,00, berapa besar uang saku Lani?",
+            options: ["Rp16.000,00", "Rp18.000,00", "Rp20.000,00", "Rp24.000,00"],
+            answer: 2,
+            explanation: "Total bagian = 5 + 4 = 9. Uang Lani = (5/9) × Rp36.000,00 = Rp20.000,00."
+          },
+          {
+            q: "Dari 40 siswa kelas VI, sebanyak 24 siswa gemar bersepeda dan sisanya gemar berenang. Rasio siswa yang gemar berenang terhadap seluruh siswa adalah ....",
+            options: ["2 : 5", "3 : 5", "2 : 3", "3 : 2"],
+            answer: 0,
+            explanation: "Siswa gemar berenang = 40 - 24 = 16 siswa. Rasio terhadap seluruh siswa = 16 : 40 = 2 : 5."
+          },
+          {
+            q: "Perbandingan umur kakak dan adik adalah 7 : 3. Jika selisih umur mereka 12 tahun, berapa umur adik sekarang?",
+            options: ["6 tahun", "9 tahun", "15 tahun", "21 tahun"],
+            answer: 1,
+            explanation: "Selisih rasio = 7 - 3 = 4 bagian = 12 tahun, jadi 1 bagian = 3 tahun. Umur adik = 3 × 3 = 9 tahun."
+          },
+          {
+            q: "Sebuah kebun ditanami bunga mawar dan melati dengan rasio 3 : 8. Jika terdapat 24 tanaman mawar, berapa jumlah seluruh tanaman bunga di kebun itu?",
+            options: ["64 tanaman", "72 tanaman", "88 tanaman", "96 tanaman"],
+            answer: 2,
+            explanation: "3 bagian = 24, maka 1 bagian = 8. Total bagian = 3 + 8 = 11 bagian. Jumlah seluruhnya = 11 × 8 = 88 tanaman."
+          },
+          {
+            q: "Rasio buku fiksi terhadap seluruh buku di lemari adalah 3 : 7. Berapa rasio buku fiksi terhadap buku nonfiksi di lemari tersebut?",
+            options: ["3 : 4", "4 : 3", "4 : 7", "7 : 4"],
+            answer: 0,
+            explanation: "Jika total 7 bagian dan buku fiksi 3 bagian, maka buku nonfiksi = 7 - 3 = 4 bagian. Rasio fiksi : nonfiksi = 3 : 4."
+          },
+          {
+            q: "Panjang dan lebar sebuah persegi panjang memiliki rasio 5 : 3. Jika keliling persegi panjang tersebut 64 cm, berapa panjangnya?",
+            options: ["12 cm", "15 cm", "20 cm", "40 cm"],
+            answer: 2,
+            explanation: "Setengah keliling (p + l) = 64 ÷ 2 = 32 cm. Total bagian = 5 + 3 = 8. Panjang = (5/8) × 32 = 20 cm."
+          }
+        ]
+      },
+      {
+        level: 3,
+        title: "Gua Kristal Kuno",
+        subtitle: "Rasio Ekuivalen (Senilai) & Tabel Proporsi",
+        icon: "💎",
+        color: "cyan",
+        questions: [
+          {
+            q: "Manakah di antara rasio berikut yang ekuivalen (senilai) dengan rasio 3 : 4?",
+            options: ["6 : 10", "9 : 16", "12 : 16", "15 : 24"],
+            answer: 2,
+            explanation: "Jika kedua suku pada 3 : 4 dikalikan 4, maka diperoleh (3×4) : (4×4) = 12 : 16."
+          },
+          {
+            q: "Untuk membuat 2 gelas jus alpukat dibutuhkan 6 sendok makan gula. Jika Ibu ingin membuat 5 gelas jus alpukat dengan rasa yang sama, berapa sendok gula yang diperlukan?",
+            options: ["12 sendok", "15 sendok", "18 sendok", "20 sendok"],
+            answer: 1,
+            explanation: "Rasio gelas : gula = 2 : 6 = 1 : 3. Untuk 5 gelas dibutuhkan 5 × 3 = 15 sendok gula."
+          },
+          {
+            q: "Diketahui rasio senilai 5 : 8 = 35 : n. Nilai pengganti huruf n yang tepat adalah ....",
+            options: ["40", "48", "56", "64"],
+            answer: 2,
+            explanation: "Dari 5 menjadi 35 dikalikan 7. Maka n = 8 × 7 = 56."
+          },
+          {
+            q: "Resep adonan kue menggunakan perbandingan tepung dan mentega 4 : 3. Jika tersedia 240 gram tepung, berapa gram mentega yang dibutuhkan?",
+            options: ["160 gram", "180 gram", "200 gram", "320 gram"],
+            answer: 1,
+            explanation: "4 bagian = 240 gram, sehingga 1 bagian = 60 gram. Mentega = 3 × 60 = 180 gram."
+          },
+          {
+            q: "Dalam 3 kotak terdapat 45 buah pensil warna. Jika setiap kotak berisi jumlah yang sama, berapa banyak pensil warna dalam 7 kotak?",
+            options: ["90 pensil", "95 pensil", "105 pensil", "115 pensil"],
+            answer: 2,
+            explanation: "1 kotak berisi 45 ÷ 3 = 15 pensil. Maka 7 kotak berisi 7 × 15 = 105 pensil."
+          },
+          {
+            q: "Campuran cat hijau dibuat dari cat kuning dan cat biru dengan rasio 2 : 5. Jika Pak Budi menuangkan 15 liter cat biru, berapa liter cat kuning yang harus dicampurkan?",
+            options: ["4 liter", "6 liter", "8 liter", "10 liter"],
+            answer: 1,
+            explanation: "5 bagian = 15 liter, berarti 1 bagian = 3 liter. Cat kuning = 2 × 3 = 6 liter."
+          },
+          {
+            q: "Diketahui n : 9 = 28 : 36. Nilai n yang memenuhi persamaan rasio ekuivalen tersebut adalah ....",
+            options: ["6", "7", "8", "9"],
+            answer: 1,
+            explanation: "36 dibagi 4 menjadi 9. Maka 28 dibagi 4 menghasilkan n = 7."
+          },
+          {
+            q: "Untuk menempuh jarak 48 km, sepeda motor ayah menghabiskan 2 liter bensin. Berapa liter bensin yang dibutuhkan untuk menempuh jarak 120 km?",
+            options: ["4 liter", "5 liter", "6 liter", "8 liter"],
+            answer: 1,
+            explanation: "1 liter menempuh 48 ÷ 2 = 24 km. Untuk 120 km diperlukan 120 ÷ 24 = 5 liter bensin."
+          },
+          {
+            q: "Sebuah mesin cetak mampu mencetak 120 lembar brosur dalam waktu 4 menit. Berapa lembar brosur yang tercetak selama 10 menit?",
+            options: ["240 lembar", "280 lembar", "300 lembar", "360 lembar"],
+            answer: 2,
+            explanation: "Dalam 1 menit tercetak 120 ÷ 4 = 30 lembar. Dalam 10 menit tercetak 10 × 30 = 300 lembar."
+          },
+          {
+            q: "Pasangan rasio berikut yang TIDAK senilai dengan 6 : 15 adalah ....",
+            options: ["2 : 5", "4 : 10", "8 : 20", "9 : 25"],
+            answer: 3,
+            explanation: "6 : 15 disederhanakan menjadi 2 : 5. Opsi 9 : 25 tidak dapat disederhanakan menjadi 2 : 5."
+          }
+        ]
+      },
+      {
+        level: 4,
+        title: "Lembah Air Terjun",
+        subtitle: "Laju Perubahan Satuan & Perbandingan Nilai",
+        icon: "🌊",
+        color: "blue",
+        questions: [
+          {
+            q: "Toko A menjual 4 buku tulis seharga Rp14.000,00, sedangkan Toko B menjual 6 buku tulis sejenis seharga Rp19.500,00. Berapa harga 1 buku tulis di Toko B?",
+            options: ["Rp3.250,00", "Rp3.500,00", "Rp3.750,00", "Rp4.000,00"],
+            answer: 0,
+            explanation: "Harga satuan di Toko B = Rp19.500,00 ÷ 6 = Rp3.250,00 per buku."
+          },
+          {
+            q: "Rina bersepeda sejauh 18 km dalam waktu 2 jam, sedangkan Tono bersepeda sejauh 24 km dalam waktu 3 jam. Siapakah yang bersepeda lebih cepat dan berapa kecepatannya?",
+            options: ["Rina, 9 km/jam", "Tono, 9 km/jam", "Rina, 8 km/jam", "Tono, 8 km/jam"],
+            answer: 0,
+            explanation: "Kecepatan Rina = 18 ÷ 2 = 9 km/jam. Kecepatan Tono = 24 ÷ 3 = 8 km/jam. Jadi Rina lebih cepat (9 km/jam)."
+          },
+          {
+            q: "Paket Jeruk Manis berisi 3 kg dijual Rp42.000,00. Paket Jeruk Segar berisi 5 kg dijual Rp65.000,00. Selisih harga per kilogram kedua paket jeruk tersebut adalah ....",
+            options: ["Rp1.000,00", "Rp1.500,00", "Rp2.000,00", "Rp2.500,00"],
+            answer: 0,
+            explanation: "Harga per kg Jeruk Manis = 42.000 ÷ 3 = Rp14.000. Harga per kg Jeruk Segar = 65.000 ÷ 5 = Rp13.000. Selisihnya Rp1.000,00."
+          },
+          {
+            q: "Keran air pertama mengalirkan 60 liter air dalam 5 menit. Keran air kedua mengalirkan 96 liter air dalam 6 menit. Berapa liter per menit debit air keran kedua?",
+            options: ["12 liter/menit", "14 liter/menit", "16 liter/menit", "18 liter/menit"],
+            answer: 2,
+            explanation: "Debit keran kedua = 96 liter ÷ 6 menit = 16 liter/menit."
+          },
+          {
+            q: "Seorang penjahit dapat menyelesaikan 12 potong seragam dalam 4 hari. Dengan kecepatan kerja yang sama, berapa hari yang dibutuhkan untuk menjahit 27 potong seragam?",
+            options: ["7 hari", "8 hari", "9 hari", "10 hari"],
+            answer: 2,
+            explanation: "Laju menjahit = 12 ÷ 4 = 3 potong/hari. Untuk 27 potong membutuhkan 27 ÷ 3 = 9 hari."
+          },
+          {
+            q: "Di pasar swalayan, 250 gram keju dijual seharga Rp18.000,00. Berapa harga 1 kilogram keju jenis yang sama?",
+            options: ["Rp36.000,00", "Rp54.000,00", "Rp72.000,00", "Rp90.000,00"],
+            answer: 2,
+            explanation: "1 kg = 1.000 gram = 4 × 250 gram. Maka harga 1 kg = 4 × Rp18.000,00 = Rp72.000,00."
+          },
+          {
+            q: "Bus Harapan menempuh jarak 210 km dalam waktu 3 jam. Jika bus melaju dengan kecepatan tetap, berapa jarak yang ditempuh dalam 5 jam?",
+            options: ["320 km", "350 km", "380 km", "420 km"],
+            answer: 1,
+            explanation: "Kecepatan bus = 210 ÷ 3 = 70 km/jam. Dalam 5 jam jaraknya = 70 × 5 = 350 km."
+          },
+          {
+            q: "Sari mengetik 225 kata dalam waktu 5 menit. Berapa banyak kata yang dapat diketik Sari dalam waktu 8 menit?",
+            options: ["320 kata", "340 kata", "360 kata", "400 kata"],
+            answer: 2,
+            explanation: "Kecepatan mengetik = 225 ÷ 5 = 45 kata/menit. Dalam 8 menit = 45 × 8 = 360 kata."
+          },
+          {
+            q: "Harga 1 lusin (12 buah) penghapus adalah Rp30.000,00. Jika Galih hanya membeli 5 buah penghapus, berapa uang yang harus ia bayar?",
+            options: ["Rp10.000,00", "Rp12.500,00", "Rp15.000,00", "Rp17.500,00"],
+            answer: 1,
+            explanation: "Harga 1 penghapus = Rp30.000 ÷ 12 = Rp2.500,00. Harga 5 penghapus = 5 × Rp2.500 = Rp12.500,00."
+          },
+          {
+            q: "Sebuah mobil memerlukan 4 liter bensin untuk jarak 52 km. Berapa jarak yang dapat ditempuh jika di tangki mobil tersedia 7 liter bensin?",
+            options: ["78 km", "84 km", "91 km", "96 km"],
+            answer: 2,
+            explanation: "1 liter menempuh 52 ÷ 4 = 13 km. Untuk 7 liter = 7 × 13 = 91 km."
+          }
+        ]
+      },
+      {
+        level: 5,
+        title: "Kuil Harta Karun",
+        subtitle: "Tantangan HOTS Rasio Campuran & Skala Denah",
+        icon: "👑",
+        color: "amber",
+        questions: [
+          {
+            q: "Jarak antara Gerbang Rimba dan Kuil Harta Karun pada peta adalah 6 cm. Jika skala peta tersebut 1 : 250.000, berapa kilometer jarak sebenarnya kedua tempat itu?",
+            options: ["1,5 km", "15 km", "150 km", "25 km"],
+            answer: 1,
+            explanation: "Jarak sebenarnya = 6 cm × 250.000 = 1.500.000 cm = 15 km."
+          },
+          {
+            q: "Rasio kelereng Dika dan Fajar adalah 2 : 3, sedangkan rasio kelereng Fajar dan Gilang adalah 4 : 5. Jika jumlah kelereng mereka bertiga 70 butir, berapa kelereng milik Fajar?",
+            options: ["16 butir", "24 butir", "30 butir", "32 butir"],
+            answer: 1,
+            explanation: "Samakan bagian Fajar (KPK 3 dan 4 = 12): Dika : Fajar : Gilang = 8 : 12 : 15. Total bagian = 35. Kelereng Fajar = (12/35) × 70 = 24 butir."
+          },
+          {
+            q: "Sebuah denah taman berbentuk persegi panjang digambar dengan skala 1 : 200. Jika panjang pada denah 10 cm dan lebarnya 6 cm, berapa luas taman sebenarnya?",
+            options: ["120 m²", "240 m²", "480 m²", "600 m²"],
+            answer: 1,
+            explanation: "Panjang asli = 10 × 200 cm = 20 m. Lebar asli = 6 × 200 cm = 12 m. Luas asli = 20 m × 12 m = 240 m²."
+          },
+          {
+            q: "Gelas A berisi campuran sirup dan air dengan rasio 2 : 5, sedangkan Gelas B memiliki rasio sirup dan air 3 : 7. Manakah minuman yang terasa lebih manis?",
+            options: ["Gelas A lebih manis", "Gelas B lebih manis", "Keduanya sama manis", "Tidak dapat ditentukan"],
+            answer: 1,
+            explanation: "Kadar sirup Gelas A = 2/7 ≈ 0,285 (28,5%). Kadar sirup Gelas B = 3/10 = 0,30 (30%). Jadi Gelas B lebih manis."
+          },
+          {
+            q: "Jarak dua desa sebenarnya adalah 36 km. Jika kedua desa tersebut digambar pada peta dengan jarak 9 cm, berapa skala peta yang digunakan?",
+            options: ["1 : 40.000", "1 : 400.000", "1 : 4.000.000", "1 : 324.000"],
+            answer: 1,
+            explanation: "36 km = 3.600.000 cm. Skala = 9 : 3.600.000 = 1 : 400.000."
+          },
+          {
+            q: "Perbandingan uang tabungan Nisa dan Putri adalah 3 : 5. Setelah Putri membelanjakan Rp20.000,00, perbandingan uang mereka menjadi 3 : 4. Berapa uang tabungan Nisa?",
+            options: ["Rp40.000,00", "Rp60.000,00", "Rp80.000,00", "Rp100.000,00"],
+            answer: 1,
+            explanation: "Bagian Nisa tetap 3, sedangkan bagian Putri turun dari 5 menjadi 4 (selisih 1 bagian = Rp20.000). Uang Nisa = 3 × Rp20.000 = Rp60.000,00."
+          },
+          {
+            q: "Dalam sebuah peti harta karun terdapat koin emas dan koin perak dengan rasio 3 : 7. Jika ditambahkan 10 koin emas ke dalam peti, rasionya berubah menjadi 1 : 2. Berapa banyak koin perak di dalam peti?",
+            options: ["70 koin", "100 koin", "140 koin", "210 koin"],
+            answer: 2,
+            explanation: "Rasio awal 3 : 7. Rasio akhir 1 : 2 setara dengan 3,5 : 7. Kenaikan 0,5 bagian = 10 koin, maka 1 bagian = 20 koin. Koin perak = 7 × 20 = 140 koin."
+          },
+          {
+            q: "Tinggi menara pengawas hutan sebenarnya adalah 24 meter. Jika tinggi menara pada lukisan berskala 1 : 300, berapa sentimeter tinggi menara pada lukisan?",
+            options: ["6 cm", "8 cm", "12 cm", "18 cm"],
+            answer: 1,
+            explanation: "24 meter = 2.400 cm. Tinggi pada lukisan = 2.400 ÷ 300 = 8 cm."
+          },
+          {
+            q: "Rasio banyak siswa laki-laki dan perempuan di suatu sekolah adalah 5 : 6. Jika jumlah seluruh siswa di sekolah itu 440 anak, berapa selisih banyak siswa perempuan dan laki-laki?",
+            options: ["30 anak", "40 anak", "50 anak", "60 anak"],
+            answer: 1,
+            explanation: "Total bagian = 5 + 6 = 11 (bernilai 440 anak), sehingga 1 bagian = 40 anak. Selisih bagian = 6 - 5 = 1 bagian = 40 anak."
+          },
+          {
+            q: "Sebuah adonan roti membutuhkan tepung, gula, dan mentega dengan rasio 6 : 2 : 1. Jika berat total seluruh adonan yang dibuat adalah 1.350 gram, berapa gram gula yang digunakan?",
+            options: ["150 gram", "300 gram", "450 gram", "900 gram"],
+            answer: 1,
+            explanation: "Total bagian = 6 + 2 + 1 = 9 bagian. Berat gula = (2/9) × 1.350 gram = 300 gram."
+          }
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * MANAJEMEN STATE & PENYIMPANAN LOCALSTORAGE
+     * ============================================================================
+     */
+    const STORAGE_KEY = "rimba_math_kelas6_bab2_records_v1";
+
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // State Siswa Aktif
+    let currentStudent = null; // Objek record siswa yang sedang bermain
+
+    // State Sesi Kuis Aktif
+    let quizState = {
+      levelIndex: 0,
+      currentQIndex: 0,
+      selectedOption: null,
+      answered: false,
+      correctNumbers: [], // Menyimpan nomor soal (1-10) yang benar
+      wrongNumbers: []    // Menyimpan nomor soal (1-10) yang salah
+    };
+
+    // Data Contoh Awal (Agar Top 10 langsung terlihat hidup pada pemakaian perdana, bisa dihapus admin)
+    function initDefaultRecordsIfEmpty() {
+      const existing = localStorage.getItem(STORAGE_KEY);
+      if (!existing) {
+        const sampleData = [
+          {
+            id: "sample-1",
+            nama: "Nabila Azzahra",
+            kelas: "VI A",
+            sekolah: "SDN Nusantara 01",
+            lastPlayed: "02/12/2026 09:15",
+            totalScore: 480,
+            totalStars: 14,
+            levels: {
+              1: { completed: true, score: 100, stars: 3, correctNums: [1,2,3,4,5,6,7,8,9,10], wrongNums: [] },
+              2: { completed: true, score: 100, stars: 3, correctNums: [1,2,3,4,5,6,7,8,9,10], wrongNums: [] },
+              3: { completed: true, score: 100, stars: 3, correctNums: [1,2,3,4,5,6,7,8,9,10], wrongNums: [] },
+              4: { completed: true, score: 90, stars: 2, correctNums: [1,2,3,4,5,6,7,9,10], wrongNums: [8] },
+              5: { completed: true, score: 90, stars: 2, correctNums: [1,2,4,5,6,7,8,9,10], wrongNums: [3] }
+            }
+          },
+          {
+            id: "sample-2",
+            nama: "Dimas Saputra",
+            kelas: "VI B",
+            sekolah: "SDN Brumbung",
+            lastPlayed: "02/12/2026 10:05",
+            totalScore: 370,
+            totalStars: 11,
+            levels: {
+              1: { completed: true, score: 100, stars: 3, correctNums: [1,2,3,4,5,6,7,8,9,10], wrongNums: [] },
+              2: { completed: true, score: 90, stars: 2, correctNums: [1,2,3,4,6,7,8,9,10], wrongNums: [5] },
+              3: { completed: true, score: 100, stars: 3, correctNums: [1,2,3,4,5,6,7,8,9,10], wrongNums: [] },
+              4: { completed: true, score: 80, stars: 2, correctNums: [1,3,4,5,6,8,9,10], wrongNums: [2,7] },
+              5: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] }
+            }
+          },
+          {
+            id: "sample-3",
+            nama: "Keisya Putri",
+            kelas: "VI A",
+            sekolah: "SDN Merdeka 03",
+            lastPlayed: "03/12/2026 08:20",
+            totalScore: 260,
+            totalStars: 8,
+            levels: {
+              1: { completed: true, score: 90, stars: 2, correctNums: [1,2,3,4,5,6,7,8,10], wrongNums: [9] },
+              2: { completed: true, score: 90, stars: 2, correctNums: [1,2,4,5,6,7,8,9,10], wrongNums: [3] },
+              3: { completed: true, score: 80, stars: 2, correctNums: [1,2,3,5,6,7,9,10], wrongNums: [4,8] },
+              4: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] },
+              5: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] }
+            }
+          }
+        ];
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(sampleData));
+      }
+    }
+
+    function getAllRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        console.error("Gagal membaca localStorage:", e);
+        return [];
+      }
+    }
+
+    function saveAllRecords(records) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {
+        console.error("Gagal menyimpan ke localStorage:", e);
+      }
+    }
+
+    function getFormattedTimestamp() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+    }
+
+    /**
+     * ============================================================================
+     * EFEK SUARA RINGAN (WEB AUDIO API)
+     * ============================================================================
+     */
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'click') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.start(now);
+          osc.stop(now + 0.09);
+        } else if (type === 'correct') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+          osc.start(now);
+          osc.stop(now + 0.4);
+        } else if (type === 'wrong') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.28);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+          osc.start(now);
+          osc.stop(now + 0.3);
+        } else if (type === 'levelup') {
+          osc.type = 'triangle';
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          });
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+          osc.start(now);
+          osc.stop(now + 0.55);
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio otomatis
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', soundEnabled);
+      if (soundEnabled) playTone('click');
+    }
+
+    /**
+     * ============================================================================
+     * NAVIGASI ANTAR TAMPILAN
+     * ============================================================================
+     */
+    function switchView(viewId) {
+      const views = ['viewHome', 'viewMap', 'viewQuiz', 'viewLevelResult', 'viewAdmin'];
+      views.forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      playTone('click');
+      renderTop10();
+      updateHeaderStudentBadge();
+      switchView('viewHome');
+    }
+
+    function scrollToLeaderboard() {
+      playTone('click');
+      document.getElementById('leaderboardCard').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function updateHeaderStudentBadge() {
+      const badge = document.getElementById('headerStudentBadge');
+      if (currentStudent) {
+        badge.classList.remove('hidden');
+        document.getElementById('headerStudentName').textContent = currentStudent.nama;
+        document.getElementById('headerStudentScore').textContent = `${currentStudent.totalScore} Poin`;
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * TOP 10 PAPAN SKOR TERTINGGI
+     * ============================================================================
+     */
+    function renderTop10() {
+      const container = document.getElementById('top10Container');
+      const records = getAllRecords();
+
+      // Urutkan berdasarkan totalScore tertinggi, lalu totalStars terbanyak
+      const sorted = [...records]
+        .filter(r => r.totalScore > 0 || Object.values(r.levels).some(l => l.completed))
+        .sort((a, b) => {
+          if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+          return b.totalStars - a.totalStars;
+        })
+        .slice(0, 10);
+
+      if (sorted.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-8 px-4 bg-white/70 rounded-2xl border border-dashed border-amber-300">
+            <div class="text-3xl mb-2">🌱</div>
+            <p class="text-sm font-bold text-stone-700">Belum ada catatan skor penjelajah.</p>
+            <p class="text-xs text-stone-500 mt-1">Jadilah yang pertama menaklukkan Hutan Rimba!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = sorted.map((item, idx) => {
+        const rank = idx + 1;
+        let medal = `<span class="w-7 h-7 rounded-full bg-stone-200 text-stone-700 font-extrabold text-xs flex items-center justify-center">${rank}</span>`;
+        let rowBg = "bg-white/90 border-stone-200";
+
+        if (rank === 1) {
+          medal = `<span class="w-7 h-7 rounded-full bg-amber-400 text-amber-950 font-extrabold text-sm flex items-center justify-center shadow-sm">🥇</span>`;
+          rowBg = "bg-gradient-to-r from-amber-100 to-yellow-50 border-amber-400";
+        } else if (rank === 2) {
+          medal = `<span class="w-7 h-7 rounded-full bg-slate-300 text-slate-900 font-extrabold text-sm flex items-center justify-center shadow-sm">🥈</span>`;
+          rowBg = "bg-slate-50 border-slate-300";
+        } else if (rank === 3) {
+          medal = `<span class="w-7 h-7 rounded-full bg-orange-300 text-orange-950 font-extrabold text-sm flex items-center justify-center shadow-sm">🥉</span>`;
+          rowBg = "bg-orange-50/80 border-orange-300";
+        }
+
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 sm:p-3 rounded-2xl border ${rowBg} transition hover:scale-[1.01]">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="shrink-0">${medal}</div>
+              <div class="min-w-0">
+                <div class="font-bold text-stone-900 text-sm truncate">${escapeHTML(item.nama)}</div>
+                <div class="text-xs font-semibold text-stone-500 truncate">${escapeHTML(item.kelas)} • ${escapeHTML(item.sekolah)}</div>
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-extrabold text-emerald-700 text-sm sm:text-base">${item.totalScore} Poin</div>
+              <div class="text-xs font-bold text-amber-600">⭐ ${item.totalStars}/15</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * MULAI PETUALANGAN & PETA LEVEL
+     * ============================================================================
+     */
+    function startAdventure(e) {
+      e.preventDefault();
+      playTone('click');
+
+      const nama = document.getElementById('inputNama').value.trim();
+      const kelas = document.getElementById('inputKelas').value.trim();
+      const sekolah = document.getElementById('inputSekolah').value.trim();
+
+      if (!nama || !kelas || !sekolah) return;
+
+      const records = getAllRecords();
+      // Cek apakah siswa dengan nama, kelas, dan sekolah yang sama sudah ada (agar bisa melanjutkan progres)
+      let found = records.find(
+        r => r.nama.toLowerCase() === nama.toLowerCase() &&
+             r.kelas.toLowerCase() === kelas.toLowerCase() &&
+             r.sekolah.toLowerCase() === sekolah.toLowerCase()
+      );
+
+      if (!found) {
+        found = {
+          id: "stu-" + Date.now(),
+          nama,
+          kelas,
+          sekolah,
+          lastPlayed: getFormattedTimestamp(),
+          totalScore: 0,
+          totalStars: 0,
+          levels: {
+            1: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] },
+            2: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] },
+            3: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] },
+            4: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] },
+            5: { completed: false, score: 0, stars: 0, correctNums: [], wrongNums: [] }
+          }
+        };
+        records.push(found);
+        saveAllRecords(records);
+      } else {
+        found.lastPlayed = getFormattedTimestamp();
+        saveAllRecords(records);
+      }
+
+      currentStudent = found;
+      openMapView();
+    }
+
+    function openMapView() {
+      if (!currentStudent) {
+        goHome();
+        return;
+      }
+      recalculateStudentTotals();
+      updateHeaderStudentBadge();
+
+      document.getElementById('mapPlayerInfo').textContent = `${currentStudent.nama} (Kelas ${currentStudent.kelas})`;
+      document.getElementById('mapSchoolInfo').textContent = currentStudent.sekolah;
+      document.getElementById('mapTotalStars').textContent = `⭐ ${currentStudent.totalStars} / 15`;
+      document.getElementById('mapTotalScore').textContent = `${currentStudent.totalScore} / 500`;
+
+      renderLevelsGrid();
+      switchView('viewMap');
+    }
+
+    function renderLevelsGrid() {
+      const grid = document.getElementById('levelsGrid');
+      let allDone = true;
+
+      grid.innerHTML = GAME_LEVELS.map((lvl, index) => {
+        const lvlNum = lvl.level;
+        const lvlData = currentStudent.levels[lvlNum];
+        // Level 1 selalu terbuka; Level N terbuka jika Level N-1 sudah lulus (completed === true)
+        const isUnlocked = lvlNum === 1 || (currentStudent.levels[lvlNum - 1] && currentStudent.levels[lvlNum - 1].completed);
+        const isCompleted = lvlData && lvlData.completed;
+
+        if (!isCompleted) allDone = false;
+
+        // Tampilan Bintang
+        const starsEarned = lvlData ? lvlData.stars : 0;
+        let starsHtml = '';
+        for (let s = 1; s <= 3; s++) {
+          starsHtml += s <= starsEarned
+            ? `<span class="text-amber-400 drop-shadow-sm">★</span>`
+            : `<span class="text-stone-300">★</span>`;
+        }
+
+        if (!isUnlocked) {
+          return `
+            <div class="bg-stone-200/90 border-2 border-stone-300 rounded-3xl p-4 flex flex-col justify-between opacity-80 select-none">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="bg-stone-400 text-white text-xs font-extrabold px-2.5 py-1 rounded-full">POS ${lvlNum}</span>
+                  <span class="text-xl">🔒</span>
+                </div>
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-stone-300 flex items-center justify-center text-2xl mb-3 grayscale">
+                  ${lvl.icon}
+                </div>
+                <h4 class="font-bold text-stone-600 text-center text-base leading-snug">${lvl.title}</h4>
+                <p class="text-xs text-stone-500 text-center mt-1">${lvl.subtitle}</p>
+              </div>
+              <div class="mt-4 pt-3 border-t border-stone-300 text-center">
+                <span class="text-xs font-bold text-stone-500 block">Terkunci</span>
+                <span class="text-[11px] text-stone-400">Selesaikan Pos ${lvlNum - 1} dulu</span>
+              </div>
+            </div>
+          `;
+        }
+
+        const isNextToPlay = isUnlocked && !isCompleted;
+        return `
+          <div onclick="startLevel(${index})" class="cursor-pointer bg-white border-4 ${isCompleted ? 'border-emerald-500' : 'border-amber-400 node-active-pulse'} rounded-3xl p-4 flex flex-col justify-between shadow-md hover:-translate-y-1.5 transition duration-200">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="${isCompleted ? 'bg-emerald-600' : 'bg-amber-500'} text-white text-xs font-extrabold px-2.5 py-1 rounded-full">
+                  POS ${lvlNum}
+                </span>
+                <span class="text-xs font-extrabold ${isCompleted ? 'text-emerald-700' : 'text-amber-600'}">
+                  ${isCompleted ? '✓ Lulus' : 'Siap Jelajah!'}
+                </span>
+              </div>
+              <div class="w-14 h-14 mx-auto rounded-2xl ${isCompleted ? 'bg-emerald-100' : 'bg-amber-100'} flex items-center justify-center text-3xl mb-3 shadow-inner">
+                ${lvl.icon}
+              </div>
+              <h4 class="font-bold text-stone-900 text-center text-base leading-snug">${lvl.title}</h4>
+              <p class="text-xs text-stone-600 text-center mt-1">${lvl.subtitle}</p>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-stone-200 text-center">
+              <div class="text-2xl tracking-wider mb-1">${starsHtml}</div>
+              <div class="text-xs font-extrabold text-stone-700 mb-2.5">
+                Skor: ${lvlData ? lvlData.score : 0} / 100
+              </div>
+              <button type="button" class="w-full py-2 px-3 rounded-xl font-bold text-xs sm:text-sm text-white ${isCompleted ? 'btn-wood' : 'btn-jungle'}">
+                ${isCompleted ? 'Main Lagi' : 'Mulai Pos ' + lvlNum}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('allCompletedBanner').classList.toggle('hidden', !allDone);
+    }
+
+    /**
+     * ============================================================================
+     * LOGIKA KUIS PER LEVEL (10 SOAL)
+     * ============================================================================
+     */
+    function startLevel(levelIndex) {
+      playTone('click');
+      quizState = {
+        levelIndex: levelIndex,
+        currentQIndex: 0,
+        selectedOption: null,
+        answered: false,
+        correctNumbers: [],
+        wrongNumbers: []
+      };
+
+      const lvl = GAME_LEVELS[levelIndex];
+      document.getElementById('quizLevelBadge').textContent = `POS ${lvl.level} • 10 SOAL`;
+      document.getElementById('quizLevelTitle').textContent = `${lvl.icon} ${lvl.title}`;
+
+      renderQuestion();
+      switchView('viewQuiz');
+    }
+
+    function renderQuestion() {
+      const lvl = GAME_LEVELS[quizState.levelIndex];
+      const qObj = lvl.questions[quizState.currentQIndex];
+      const qNum = quizState.currentQIndex + 1;
+
+      quizState.answered = false;
+      quizState.selectedOption = null;
+
+      // Update Progress Bar & Counter
+      document.getElementById('quizQuestionCounter').textContent = `Soal ${qNum} dari 10`;
+      document.getElementById('quizLiveScore').textContent = `Benar: ${quizState.correctNumbers.length}`;
+      document.getElementById('quizProgressBar').style.width = `${qNum * 10}%`;
+      document.getElementById('quizQuestionNumberCircle').textContent = qNum;
+      document.getElementById('quizQuestionText').textContent = qObj.q;
+
+      // Render 10 Dot Indikator Nomor Soal
+      const dotsContainer = document.getElementById('quizDotsContainer');
+      dotsContainer.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const num = i + 1;
+        let dotClass = "bg-stone-200 text-stone-500";
+        if (quizState.correctNumbers.includes(num)) {
+          dotClass = "bg-emerald-500 text-white";
+        } else if (quizState.wrongNumbers.includes(num)) {
+          dotClass = "bg-red-500 text-white";
+        } else if (num === qNum) {
+          dotClass = "bg-amber-400 text-amber-950 ring-2 ring-amber-600";
+        }
+        return `<div class="h-6 rounded-lg text-[11px] font-extrabold flex items-center justify-center ${dotClass}">${num}</div>`;
+      }).join('');
+
+      // Render Opsi Pilihan Ganda A, B, C, D
+      const letters = ['A', 'B', 'C', 'D'];
+      const optionsContainer = document.getElementById('quizOptionsContainer');
+      optionsContainer.innerHTML = qObj.options.map((optText, idx) => `
+        <button type="button" id="optBtn_${idx}" onclick="selectAnswer(${idx})"
+          class="text-left p-4 rounded-2xl border-2 border-stone-300 bg-white hover:border-amber-500 hover:bg-amber-50/70 transition flex items-center gap-3.5 shadow-sm cursor-pointer group">
+          <span class="w-9 h-9 rounded-xl bg-amber-100 group-hover:bg-amber-400 text-amber-900 font-display font-bold flex items-center justify-center shrink-0 transition">
+            ${letters[idx]}
+          </span>
+          <span class="font-bold text-stone-800 text-sm sm:text-base">${escapeHTML(optText)}</span>
+        </button>
+      `).join('');
+
+      // Sembunyikan kotak feedback
+      document.getElementById('quizFeedbackBox').classList.add('hidden');
+    }
+
+    function selectAnswer(optionIdx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+      quizState.selectedOption = optionIdx;
+
+      const lvl = GAME_LEVELS[quizState.levelIndex];
+      const qObj = lvl.questions[quizState.currentQIndex];
+      const qNum = quizState.currentQIndex + 1;
+      const isCorrect = optionIdx === qObj.answer;
+
+      if (isCorrect) {
+        quizState.correctNumbers.push(qNum);
+        playTone('correct');
+      } else {
+        quizState.wrongNumbers.push(qNum);
+        playTone('wrong');
+      }
+
+      // Update gaya tombol opsi
+      for (let i = 0; i < 4; i++) {
+        const btn = document.getElementById(`optBtn_${i}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:border-amber-500', 'hover:bg-amber-50/70', 'cursor-pointer');
+
+        if (i === qObj.answer) {
+          btn.classList.remove('border-stone-300', 'bg-white');
+          btn.classList.add('border-emerald-600', 'bg-emerald-100', 'ring-2', 'ring-emerald-400');
+        } else if (i === optionIdx && !isCorrect) {
+          btn.classList.remove('border-stone-300', 'bg-white');
+          btn.classList.add('border-red-500', 'bg-red-100');
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      }
+
+      // Tampilkan Kotak Pembahasan
+      const fbBox = document.getElementById('quizFeedbackBox');
+      const fbIcon = document.getElementById('feedbackIcon');
+      const fbTitle = document.getElementById('feedbackTitle');
+      const fbExp = document.getElementById('feedbackExplanation');
+      const btnNext = document.getElementById('btnNextQuestion');
+
+      fbBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-red-50', 'border-red-400', 'text-red-950');
+
+      if (isCorrect) {
+        fbBox.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        fbIcon.textContent = "🎉";
+        fbTitle.textContent = "Hebat! Jawabanmu Benar!";
+      } else {
+        fbBox.classList.add('bg-red-50', 'border-red-400', 'text-red-950');
+        fbIcon.textContent = "💡";
+        fbTitle.textContent = `Kurang Tepat! Jawaban yang benar adalah ${['A','B','C','D'][qObj.answer]}.`;
+      }
+
+      fbExp.textContent = qObj.explanation;
+      btnNext.textContent = quizState.currentQIndex === 9 ? "Lihat Hasil Level 🏁" : "Lanjut Soal Berikutnya →";
+      document.getElementById('quizLiveScore').textContent = `Benar: ${quizState.correctNumbers.length}`;
+    }
+
+    function nextQuestion() {
+      playTone('click');
+      if (quizState.currentQIndex < 9) {
+        quizState.currentQIndex++;
+        renderQuestion();
+      } else {
+        finishCurrentLevel();
+      }
+    }
+
+    function confirmExitQuiz() {
+      playTone('click');
+      showCustomDialog({
+        icon: "🧭",
+        title: "Keluar dari Pos Ini?",
+        message: "Progres jawaban pada level yang sedang berjalan belum akan tersimpan. Yakin ingin kembali ke Peta?",
+        confirmText: "Ya, Kembali ke Peta",
+        cancelText: "Lanjut Mengerjakan",
+        onConfirm: () => openMapView()
+      });
+    }
+
+    /**
+     * ============================================================================
+     * PENILAIAN BINTANG & PENYIMPANAN HASIL LEVEL
+     * ============================================================================
+     */
+    function finishCurrentLevel() {
+      const lvl = GAME_LEVELS[quizState.levelIndex];
+      const lvlNum = lvl.level;
+      const correctCount = quizState.correctNumbers.length;
+      const scoreEarned = correctCount * 10;
+
+      // Aturan Bintang:
+      // 10 benar = 3 Bintang
+      // 8-9 benar = 2 Bintang
+      // 6-7 benar = 1 Bintang
+      // < 6 benar = 0 Bintang (Belum Lulus)
+      let stars = 0;
+      if (correctCount === 10) stars = 3;
+      else if (correctCount >= 8) stars = 2;
+      else if (correctCount >= 6) stars = 1;
+      else stars = 0;
+
+      const passed = stars >= 1;
+      if (passed) playTone('levelup');
+      else playTone('wrong');
+
+      // Simpan data ke record siswa (simpan rincian nomor benar & salah terbaru, dan pertahankan skor terbaik jika sudah pernah lulus)
+      const prevData = currentStudent.levels[lvlNum];
+      const shouldUpdateRecord = !prevData || scoreEarned >= prevData.score;
+
+      if (shouldUpdateRecord) {
+        currentStudent.levels[lvlNum] = {
+          completed: passed ? true : (prevData ? prevData.completed : false),
+          score: scoreEarned,
+          stars: stars,
+          correctNums: [...quizState.correctNumbers].sort((a, b) => a - b),
+          wrongNums: [...quizState.wrongNumbers].sort((a, b) => a - b)
+        };
+      }
+
+      currentStudent.lastPlayed = getFormattedTimestamp();
+      recalculateStudentTotals();
+      persistCurrentStudent();
+      updateHeaderStudentBadge();
+
+      // Render Tampilan Hasil Level
+      document.getElementById('resultBadgeEmoji').textContent = passed ? (stars === 3 ? "👑" : "🏆") : "💪";
+      document.getElementById('resultHeading').textContent = passed ? "Pos Berhasil Ditaklukkan!" : "Belum Berhasil Membuka Jalur";
+      document.getElementById('resultSubheading').textContent = `Pos ${lvlNum}: ${lvl.title}`;
+
+      let starsVisual = '';
+      for (let i = 1; i <= 3; i++) {
+        starsVisual += i <= stars
+          ? `<span class="text-amber-400 drop-shadow">⭐</span>`
+          : `<span class="text-stone-300 opacity-50">☆</span>`;
+      }
+      document.getElementById('resultStarsDisplay').innerHTML = starsVisual;
+
+      document.getElementById('resultCorrectCount').textContent = `${correctCount} / 10`;
+      document.getElementById('resultScoreEarned').textContent = `${scoreEarned} Poin`;
+
+      const statusEl = document.getElementById('resultPassStatus');
+      statusEl.textContent = passed ? "LULUS" : "ULANGI";
+      statusEl.className = passed
+        ? "text-sm sm:text-base font-extrabold text-emerald-700 mt-1"
+        : "text-sm sm:text-base font-extrabold text-red-600 mt-1";
+
+      const guidanceEl = document.getElementById('resultGuidanceText');
+      if (passed) {
+        guidanceEl.textContent = lvlNum < 5
+          ? `Luar biasa! Kamu meraih ${stars} Bintang. Jalur menuju Pos ${lvlNum + 1} kini telah terbuka!`
+          : `Sempurna! Kamu telah menyelesaikan seluruh tantangan akhir di Kuil Harta Karun!`;
+      } else {
+        guidanceEl.textContent = `Kamu menjawab benar ${correctCount} soal. Dibutuhkan minimal 6 jawaban benar (1 Bintang) untuk membuka pos berikutnya. Ayo coba lagi!`;
+      }
+
+      switchView('viewLevelResult');
+    }
+
+    function retryCurrentLevel() {
+      startLevel(quizState.levelIndex);
+    }
+
+    function backToMapFromResult() {
+      playTone('click');
+      openMapView();
+    }
+
+    function recalculateStudentTotals() {
+      if (!currentStudent) return;
+      let sumScore = 0;
+      let sumStars = 0;
+      for (let i = 1; i <= 5; i++) {
+        const l = currentStudent.levels[i];
+        if (l) {
+          sumScore += l.score || 0;
+          sumStars += l.stars || 0;
+        }
+      }
+      currentStudent.totalScore = sumScore;
+      currentStudent.totalStars = sumStars;
+    }
+
+    function persistCurrentStudent() {
+      if (!currentStudent) return;
+      const records = getAllRecords();
+      const idx = records.findIndex(r => r.id === currentStudent.id);
+      if (idx !== -1) {
+        records[idx] = currentStudent;
+      } else {
+        records.push(currentStudent);
+      }
+      saveAllRecords(records);
+    }
+
+    /**
+     * ============================================================================
+     * MENU ADMIN (DILINDUNGI KATA SANDI: galileo)
+     * ============================================================================
+     */
+    function openAdminModal() {
+      playTone('click');
+      document.getElementById('adminPasswordInput').value = '';
+      document.getElementById('adminPasswordError').classList.add('hidden');
+      document.getElementById('adminPasswordModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+    }
+
+    function closeAdminModal() {
+      playTone('click');
+      document.getElementById('adminPasswordModal').classList.add('hidden');
+    }
+
+    function verifyAdminPassword(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('adminPasswordInput').value.trim();
+      if (pwd === "galileo") {
+        playTone('correct');
+        closeAdminModal();
+        openAdminDashboard();
+      } else {
+        playTone('wrong');
+        document.getElementById('adminPasswordError').classList.remove('hidden');
+      }
+    }
+
+    function openAdminDashboard() {
+      renderAdminTable();
+      switchView('viewAdmin');
+    }
+
+    function renderAdminTable() {
+      const records = getAllRecords();
+      const query = (document.getElementById('adminSearchInput').value || '').toLowerCase().trim();
+
+      const filtered = records.filter(r =>
+        r.nama.toLowerCase().includes(query) ||
+        r.kelas.toLowerCase().includes(query) ||
+        r.sekolah.toLowerCase().includes(query)
+      );
+
+      // Update statistik ringkas
+      document.getElementById('adminStatPlayers').textContent = records.length;
+      const avg = records.length > 0
+        ? Math.round(records.reduce((acc, cur) => acc + (cur.totalScore || 0), 0) / records.length)
+        : 0;
+      document.getElementById('adminStatAvgScore').textContent = `${avg} Poin`;
+
+      const tbody = document.getElementById('adminTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="p-8 text-center text-stone-500 font-semibold">
+              Tidak ada data siswa yang ditemukan.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((stu, idx) => {
+        let completedLevelsCount = 0;
+        let levelDetailsHtml = '';
+
+        for (let l = 1; l <= 5; l++) {
+          const ld = stu.levels[l];
+          if (ld && (ld.completed || ld.correctNums.length > 0 || ld.wrongNums.length > 0)) {
+            if (ld.completed) completedLevelsCount++;
+            const benarStr = ld.correctNums && ld.correctNums.length > 0 ? ld.correctNums.join(', ') : '-';
+            const salahStr = ld.wrongNums && ld.wrongNums.length > 0 ? ld.wrongNums.join(', ') : '-';
+
+            levelDetailsHtml += `
+              <div class="bg-stone-50 border border-stone-200 rounded-xl p-2 mb-1.5 text-xs">
+                <div class="flex items-center justify-between font-bold text-stone-800 mb-1">
+                  <span>Level ${l} (${GAME_LEVELS[l-1].title})</span>
+                  <span class="text-amber-600">Skor: ${ld.score} | ⭐ ${ld.stars}</span>
+                </div>
+                <div class="text-emerald-700 font-semibold">
+                  ✓ Benar No: <span class="font-bold">${benarStr}</span>
+                </div>
+                <div class="text-red-600 font-semibold">
+                  ✕ Salah No: <span class="font-bold">${salahStr}</span>
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        if (!levelDetailsHtml) {
+          levelDetailsHtml = `<span class="text-xs italic text-stone-400">Belum menyelesaikan soal pada level mana pun.</span>`;
+        }
+
+        return `
+          <tr class="hover:bg-amber-50/40 align-top">
+            <td class="p-3.5 font-bold text-stone-600">${idx + 1}</td>
+            <td class="p-3.5">
+              <div class="font-extrabold text-stone-900 text-base">${escapeHTML(stu.nama)}</div>
+              <div class="text-xs font-bold text-emerald-700">Kelas: ${escapeHTML(stu.kelas)}</div>
+              <div class="text-xs font-semibold text-stone-600">${escapeHTML(stu.sekolah)}</div>
+              <div class="text-[11px] text-stone-400 mt-1">Main: ${escapeHTML(stu.lastPlayed || '-')}</div>
+            </td>
+            <td class="p-3.5 whitespace-nowrap">
+              <div class="inline-block bg-emerald-100 text-emerald-900 font-extrabold px-3 py-1 rounded-lg text-sm mb-1">
+                ${stu.totalScore} Poin
+              </div>
+              <div class="text-xs font-bold text-amber-600">⭐ ${stu.totalStars} / 15 Bintang</div>
+              <div class="text-xs font-semibold text-stone-500 mt-0.5">Selesai: ${completedLevelsCount}/5 Level</div>
+            </td>
+            <td class="p-3.5 min-w-[270px]">
+              ${levelDetailsHtml}
+            </td>
+            <td class="p-3.5 text-center">
+              <button onclick="deleteSingleStudent('${stu.id}', '${escapeHTML(stu.nama)}')" title="Hapus Data Siswa"
+                class="px-3 py-1.5 rounded-lg bg-red-100 hover:bg-red-200 text-red-700 font-bold text-xs transition cursor-pointer">
+                Hapus
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function deleteSingleStudent(id, nama) {
+      playTone('click');
+      showCustomDialog({
+        icon: "🗑️",
+        title: "Hapus Data Siswa?",
+        message: `Apakah Anda yakin ingin menghapus data hasil belajar milik "${nama}"?`,
+        confirmText: "Ya, Hapus",
+        cancelText: "Batal",
+        onConfirm: () => {
+          const updated = getAllRecords().filter(r => r.id !== id);
+          saveAllRecords(updated);
+          if (currentStudent && currentStudent.id === id) {
+            currentStudent = null;
+            updateHeaderStudentBadge();
+          }
+          renderAdminTable();
+          renderTop10();
+        }
+      });
+    }
+
+    function confirmClearAllData() {
+      playTone('click');
+      showCustomDialog({
+        icon: "⚠️",
+        title: "Reset Seluruh Data Siswa?",
+        message: "Semua rekaman skor, bintang, dan rincian soal benar/salah seluruh peserta akan dihapus permanen. Lanjutkan?",
+        confirmText: "Ya, Reset Semua",
+        cancelText: "Batal",
+        onConfirm: () => {
+          saveAllRecords([]);
+          currentStudent = null;
+          updateHeaderStudentBadge();
+          renderAdminTable();
+          renderTop10();
+        }
+      });
+    }
+
+    function exportAdminCSV() {
+      playTone('click');
+      const records = getAllRecords();
+      if (records.length === 0) {
+        showCustomDialog({
+          icon: "ℹ️",
+          title: "Data Kosong",
+          message: "Belum ada data siswa yang dapat diekspor ke file CSV.",
+          confirmText: "Tutup",
+          onConfirm: () => {}
+        });
+        return;
+      }
+
+      const headers = [
+        "No", "Nama Siswa", "Kelas", "Asal Sekolah", "Waktu Bermain", "Total Poin", "Total Bintang",
+        "L1 Skor", "L1 Benar No", "L1 Salah No",
+        "L2 Skor", "L2 Benar No", "L2 Salah No",
+        "L3 Skor", "L3 Benar No", "L3 Salah No",
+        "L4 Skor", "L4 Benar No", "L4 Salah No",
+        "L5 Skor", "L5 Benar No", "L5 Salah No"
+      ];
+
+      const rows = records.map((r, i) => {
+        const row = [
+          i + 1,
+          `"${(r.nama || '').replace(/"/g, '""')}"`,
+          `"${(r.kelas || '').replace(/"/g, '""')}"`,
+          `"${(r.sekolah || '').replace(/"/g, '""')}"`,
+          `"${r.lastPlayed || '-'}"`,
+          r.totalScore || 0,
+          r.totalStars || 0
+        ];
+
+        for (let l = 1; l <= 5; l++) {
+          const ld = r.levels[l] || { score: 0, correctNums: [], wrongNums: [] };
+          row.push(
+            ld.score || 0,
+            `"${(ld.correctNums || []).join(', ') || '-'}"`,
+            `"${(ld.wrongNums || []).join(', ') || '-'}"`
+          );
+        }
+        return row.join(",");
+      });
+
+      const csvContent = "data:text/csv;charset=utf-8,\uFEFF" + [headers.join(","), ...rows].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", `Rekap_Matematika_Kelas6_Bab2_Rasio_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /**
+     * ============================================================================
+     * DIALOG MODAL KUSTOM & UTILITAS
+     * ============================================================================
+     */
+    function showCustomDialog({ icon, title, message, confirmText, cancelText, onConfirm }) {
+      const modal = document.getElementById('customDialogModal');
+      document.getElementById('dialogIcon').textContent = icon || "ℹ️";
+      document.getElementById('dialogTitle').textContent = title || "Informasi";
+      document.getElementById('dialogMessage').textContent = message || "";
+
+      const btnContainer = document.getElementById('dialogButtons');
+      btnContainer.innerHTML = '';
+
+      if (cancelText) {
+        const cancelBtn = document.createElement('button');
+        cancelBtn.className = "px-5 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-bold text-sm cursor-pointer";
+        cancelBtn.textContent = cancelText;
+        cancelBtn.onclick = () => {
+          playTone('click');
+          modal.classList.add('hidden');
+        };
+        btnContainer.appendChild(cancelBtn);
+      }
+
+      const okBtn = document.createElement('button');
+      okBtn.className = "btn-jungle px-5 py-2.5 rounded-xl text-white font-bold text-sm cursor-pointer";
+      okBtn.textContent = confirmText || "OK";
+      okBtn.onclick = () => {
+        playTone('click');
+        modal.classList.add('hidden');
+        if (onConfirm) onConfirm();
+      };
+      btnContainer.appendChild(okBtn);
+
+      modal.classList.remove('hidden');
+    }
+
+    function escapeHTML(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener('DOMContentLoaded', () => {
+      initDefaultRecordsIfEmpty();
+      renderTop10();
+    });
+  </script>
+</body>
+</html>
